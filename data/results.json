@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "mojsgfx4o7o6vg",
+    "athlete": "Rustam",
+    "level": "medium",
+    "mode": "duel",
+    "score": 5,
+    "success": 1,
+    "mistakes": 5,
+    "accuracy": 17,
+    "maxCombo": 1,
+    "duration": 60,
+    "createdAt": "2026-04-29T08:23:59.896Z"
+  }
+]
