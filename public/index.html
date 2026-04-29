@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot Qilichboz | Ultra Pro Mashq Platforma</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div><div class="bg-orb orb-c"></div><div class="scanlines"></div>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Ultra Pro Prototype • Node.js + Express • JSON DB • AI sparring simulation</span>
+        <h1>Qilichbozlar uchun <span>robot raqib</span> mashq platformasi</h1>
+        <p>Robot va sportchi bir-biriga qaragan holda footwork, masofa, hujum-himoya, parry-riposte va qilich tegish effektlari bilan mashq qiladi.</p>
+      </div>
+      <div class="status-card"><div class="pulse"></div><div><b>AI Sparring faol</b><small>Robot strategiyasi + real vaqt tahlili</small></div></div>
+    </header>
+
+    <section class="top-grid">
+      <div class="control-card glass">
+        <h2>Mashq sozlamalari</h2>
+        <div class="form-grid">
+          <label>Sportchi ismi<input id="athlete" value="Rustam" maxlength="40" /></label>
+          <label>Rejim<select id="mode"><option value="duel">To‘liq duel</option><option value="reaction">Reaksiya mashqi</option><option value="footwork">Footwork mashqi</option><option value="attack">Hujum ustuvor</option><option value="defense">Himoya ustuvor</option></select></label>
+          <label>Daraja<select id="level"><option value="easy">Boshlang‘ich</option><option value="medium" selected>Professional</option><option value="hard">Turnir rejimi</option><option value="elite">Elite PRO++++</option></select></label>
+          <label>Davomiylik<select id="duration"><option value="45">45 soniya</option><option value="60" selected>60 soniya</option><option value="90">90 soniya</option><option value="120">120 soniya</option></select></label>
+        </div>
+        <div class="actions-row"><button id="startBtn" class="primary">Mashqni boshlash</button><button id="pauseBtn" class="secondary">Pauza</button><button id="finishBtn" class="danger">Yakunlash</button></div>
+      </div>
+      <div class="coach-card glass">
+        <h2>Murabbiy AI paneli</h2>
+        <p id="coachText">Mashqni boshlang. Robot masofa, chiziq va xavfni tahlil qilib harakat tanlaydi.</p>
+        <div class="coach-tags"><span id="distanceTag">Masofa: 3.0 m</span><span id="lineTag">Chiziq: markaz</span><span id="tempoTag">Tempo: kutmoqda</span><span id="threatTag">Xavf: past</span></div>
+      </div>
+    </section>
+
+    <section class="score-grid">
+      <div class="metric"><small>Ball</small><b id="score">0</b></div><div class="metric"><small>Aniqlik</small><b id="accuracy">0%</b></div><div class="metric"><small>Combo</small><b id="combo">0x</b></div><div class="metric"><small>Qilich tegishi</small><b id="touches">0</b></div><div class="metric"><small>Vaqt</small><b id="timeLeft">60s</b></div><div class="metric"><small>Xato</small><b id="mistakes">0</b></div>
+    </section>
+
+    <main class="arena-card glass">
+      <div class="arena-header"><div><h2>3D ko‘rinishdagi interaktiv jang arenasi</h2><p>Chap/o‘ng yurish, oldinga bosish, chekinish, qilich urilishi va himoya animatsiyalari.</p></div><div class="round-badge" id="roundBadge">Raund: 0</div></div>
+      <div class="arena" id="arena">
+        <div class="lane-lines"></div><div class="center-line"></div><div class="hit-flash" id="hitFlash"></div><div class="spark" id="spark">✦</div><div class="impact-text" id="impactText">TOUCHÉ</div>
+        <div class="fighter athlete" id="athleteFighter">
+          <div class="shadow"></div><div class="body"><div class="mask"></div><div class="head"></div><div class="torso"></div><div class="arm back-arm"></div><div class="arm sword-arm"><span class="guard"></span><span class="sword"></span></div><div class="leg left-leg"></div><div class="leg right-leg"></div></div><strong>Sportchi</strong>
+        </div>
+        <div class="distance-meter"><div class="bar"><span id="distanceFill"></span></div><small id="distanceText">Masofa: 3.0 m</small></div>
+        <div class="fighter robot" id="robotFighter">
+          <div class="shadow"></div><div class="body robot-body"><div class="antenna"></div><div class="head"><i></i><i></i></div><div class="torso"></div><div class="arm back-arm"></div><div class="arm sword-arm"><span class="guard"></span><span class="sword"></span></div><div class="leg left-leg"></div><div class="leg right-leg"></div></div><strong>Robot raqib</strong>
+        </div>
+        <div class="action-banner" id="actionBanner">Robot tayyor</div>
+      </div>
+      <div class="command-panel">
+        <button data-action="stepLeft" class="cmd cyan">Chapga yurish <kbd>A</kbd></button><button data-action="stepRight" class="cmd cyan">O‘ngga yurish <kbd>D</kbd></button><button data-action="advance" class="cmd blue">Oldinga bosish <kbd>↑</kbd></button><button data-action="retreat" class="cmd purple">Chekinish <kbd>↓</kbd></button><button data-action="parry" class="cmd blue">Parry / Himoya <kbd>Q</kbd></button><button data-action="riposte" class="cmd green">Qarshi hujum <kbd>W</kbd></button><button data-action="lunge" class="cmd red">Lunge hujum <kbd>E</kbd></button><button data-action="beat" class="cmd gold">Qilichni urib ochish <kbd>F</kbd></button>
+      </div>
+    </main>
+
+    <section class="bottom-grid"><div class="glass log-card"><h2>Real vaqt protokoli</h2><div id="logList" class="log-list"></div></div><div class="glass results-card"><div class="section-title"><h2>Saqlangan natijalar</h2><button id="clearBtn">Tozalash</button></div><div id="resultsList" class="results-list"></div></div></section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
